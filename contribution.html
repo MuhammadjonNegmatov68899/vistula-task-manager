@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Contribution</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        main {
+            max-width: 600px;
+            margin: auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        a {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Team Contribution</h1>
+        <button id="load-contributor">Show Contributor</button>
+        <p id="contributor-student-id"></p>
+        <a href="index.html">Back to Task Manager</a>
+    </main>
+
+    <script>
+        document.getElementById("load-contributor")
+            .addEventListener("click", async () => {
+                const output = document.getElementById(
+                    "contributor-student-id"
+                );
+
+                try {
+                    const response = await fetch("contribution.json");
+
+                    if (!response.ok) {
+                        throw new Error("Unable to load contributor");
+                    }
+
+                    const data = await response.json();
+
+                    output.textContent =
+                        "Contributor Student ID: " +
+                        data.contributorStudentId;
+                } catch (error) {
+                    output.textContent = error.message;
+                }
+            });
+    </script>
+</body>
+</html>
